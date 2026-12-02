@@ -3,6 +3,8 @@
   "redirects": [
     { "source": "/songs/edhigo-deva-naa-jeevitham", "destination": "/song/idigo-deva-naa-jeevitham/", "statusCode": 301 },
     { "source": "/songs/edhigo-deva-naa-jeevitham/", "destination": "/song/idigo-deva-naa-jeevitham/", "statusCode": 301 },
+    { "source": "/song/edhigo-deva-naa-jeevitham", "destination": "/song/idigo-deva-naa-jeevitham/", "statusCode": 301 },
+    { "source": "/song/edhigo-deva-naa-jeevitham/", "destination": "/song/idigo-deva-naa-jeevitham/", "statusCode": 301 },
     { "source": "/songs", "destination": "/", "statusCode": 301 },
     { "source": "/songs/", "destination": "/", "statusCode": 301 },
     { "source": "/songs/naa-sthuthi-patruda", "destination": "/song/naa-sthuthi-paathrudaa/", "statusCode": 301 },
@@ -19,6 +21,8 @@
     { "source": "/song/preminchedan-aadhikamuga/", "destination": "/song/preminchedan-adhikamugaa/", "statusCode": 301 },
     { "source": "/songs/athyunnatha-simhasanamupai", "destination": "/song/athyunnatha-simhaasanamupai/", "statusCode": 301 },
     { "source": "/songs/athyunnatha-simhasanamupai/", "destination": "/song/athyunnatha-simhaasanamupai/", "statusCode": 301 },
+    { "source": "/song/athyunnatha-simhasanamupai", "destination": "/song/athyunnatha-simhaasanamupai/", "statusCode": 301 },
+    { "source": "/song/athyunnatha-simhasanamupai/", "destination": "/song/athyunnatha-simhaasanamupai/", "statusCode": 301 },
     { "source": "/songs/:lang(telugu|hindi|english)", "destination": "/:lang/", "statusCode": 301 },
     { "source": "/songs/:lang(telugu|hindi|english)/", "destination": "/:lang/", "statusCode": 301 },
     { "source": "/songs/:slug", "destination": "/song/:slug/", "statusCode": 301 },

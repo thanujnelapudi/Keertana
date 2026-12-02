@@ -19,7 +19,12 @@ for (const [legacy,canonical] of Object.entries(LEGACY_SONG_ALIASES)) {
   assert.ok(songs.some(song=>song.slug===canonical), `Missing alias destination: ${canonical}`);
   const alias = await readFile(path.join(output,'songs',legacy,'index.html'),'utf8');
   assert.ok(alias.includes(`/song/${canonical}/`));
-  for (const slash of ['', '/']) assert.equal(config.redirects.find(rule=>rule.source===`/songs/${legacy}${slash}`)?.destination, `/song/${canonical}/`);
+  for (const prefix of ['/songs/', '/song/']) {
+    for (const slash of ['', '/']) {
+      const source = prefix + legacy + slash;
+      assert.equal(config.redirects.find(rule => rule.source === source)?.destination, `/song/${canonical}/`, source);
+    }
+  }
 }
 for (const source of ['/songs','/songs/']) assert.equal(config.redirects.find(rule=>rule.source===source)?.destination,'/');
 for (const language of ['telugu', 'hindi', 'english']) {
