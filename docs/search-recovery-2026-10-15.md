@@ -1,5 +1,18 @@
 # Search recovery — 15 October 2026
 
+## December follow-up on historical song identity
+
+The previous Keertana deployment still serves the historical songs under `https://keertanav2.vercel.app/songs/`. Comparing its native titles and distinct lyric lines with the current catalog corrected one October assumption.
+
+| Historical slug | Result |
+|---|---|
+| `edhigo-deva-naa-jeevitham` | All 27 comparable lines matched `idigo-deva-naa-jeevitham`. |
+| `athyunnatha-simhasanamupai` | All 17 lines matched `athyunnatha-simhaasanamupai-yesanna`. The other recording with the same native title matched zero complete lines. |
+| `raja-nee-bhavanamulo`, `mahimaku-patruda`, `sugunala-sampannuda` | The historical pages exist. No native title or complete lyric line matched the current catalog after punctuation and whitespace normalization. |
+| `nee-krupa-odiponivvadhu` | The historical page exists. Two catalog songs each shared one of its 14 comparable lines. Neither had its title or a matching refrain. |
+
+The two confirmed aliases cover both song prefixes and slash variants. The four remaining historical compositions have no verified redirect destination.
+
 ## Completed locally
 
 - Vercel permanent HTTP 301 migration from single-segment `/songs/:slug` URLs to `/song/:slug/`. Language landing pages are handled first and retain their language destination. Nested language/letter and pagination routes remain unchanged.
