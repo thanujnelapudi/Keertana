@@ -1,11 +1,124 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keertana — Local song entry</title><style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#211711;font:16px/1.7 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 24px}h1{font-size:2rem;margin:0}p{color:#706258}label{display:block;font-weight:600;margin-top:16px}input,textarea{display:block;width:100%;font:inherit;background:white;border:1px solid #ddcfc2;border-radius:8px;padding:10px;color:inherit}textarea{min-height:250px}button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid #aa4527;border-radius:8px;background:#aa4527;color:white;margin:12px 8px 0 0;cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid #aa4527;outline-offset:3px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:32px}article{background:white;border:1px solid #ddcfc2;padding:24px;border-radius:10px;overflow-wrap:anywhere}#preview-lyrics{white-space:pre-wrap;line-height:1.9}#preview-title{line-height:1.6}#status{white-space:pre-wrap;border-left:3px solid #aa4527;padding:12px}#duplicates{white-space:pre-wrap}small{color:#706258}#preview[hidden]{display:none}@media(max-width:700px){.columns{grid-template-columns:1fr}}
-</style></head><body><main><h1>Keertana · Song entry</h1><p>Owner-only local tool. Preview, check duplicates, then add to your local catalog. Nothing is published automatically. Anyone using this Windows session can access the tool while it runs.</p><p>To use this tool: run <code>npm run song-entry</code> in the project folder, open the address printed in that terminal, and keep the terminal running. After restarting, use the newly printed address. Preview must succeed before Add song becomes available.</p><div class="columns"><form id="entry"><label for="title">Song title *</label><input id="title" required maxlength="300"><label for="slug">Slug (optional)</label><input id="slug" maxlength="150" placeholder="Leave blank to generate from the title"><small>Review generated Roman spellings. Existing page slugs are never changed.</small><label for="lyrics">Lyrics *</label><textarea id="lyrics" required maxlength="100000" placeholder="Keep blank lines between verses."></textarea><button id="review" type="submit">Preview and check</button><button id="add" type="button" disabled>Add song to local catalog</button></form><section><p id="status" role="status" aria-live="polite">Enter a title and lyrics to begin.</p><p id="duplicates"></p><article id="preview" hidden><h2 id="preview-title"></h2><p id="preview-url"></p><div id="preview-lyrics"></div></article></section></div></main><script>
-const token='__TOKEN__';const form=document.querySelector('#entry');const status=document.querySelector('#status');const add=document.querySelector('#add');const review=document.querySelector('#review');let approved=null;const startedByTool=location.protocol==='http:'&&/^[a-f0-9]{64}$/.test(token);const startupMessage='This file was opened directly. Keep a copy of your lyrics, then open the http://127.0.0.1:.../ address printed in the terminal after npm run song-entry. Do not open index.html itself.';if(!startedByTool){review.disabled=true;status.textContent=startupMessage;}
-const values=()=>({title:document.querySelector('#title').value,slug:document.querySelector('#slug').value,lyrics:document.querySelector('#lyrics').value});
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#211711;font:16px/1.7 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 24px}h1{font-size:2rem;margin:0}h2{font-size:1.15rem;margin:0 0 6px}p{color:#706258}label{display:block;font-weight:600;margin-top:16px}input,textarea,select{display:block;width:100%;font:inherit;background:white;border:1px solid #ddcfc2;border-radius:8px;padding:10px;color:inherit}textarea{min-height:220px}#transliteration{min-height:130px}button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid #aa4527;border-radius:8px;background:#aa4527;color:white;margin:12px 8px 0 0;cursor:pointer}button.secondary{background:#fff;color:#aa4527}button.small-btn{min-height:34px;padding:4px 12px;margin:0;font-size:.85rem}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid #aa4527;outline-offset:3px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:32px}article,.search-panel{background:white;border:1px solid #ddcfc2;padding:24px;border-radius:10px;overflow-wrap:anywhere}.search-panel{margin:20px 0 24px;padding:20px 24px}.search-row{display:flex;gap:10px;align-items:center;margin-top:12px}.search-row input{flex:1}.search-row button{margin:0;white-space:nowrap}.form-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}#search-status{margin:12px 0 0;font-size:.95rem}#search-status[data-state="found"]{color:#7b2d16;font-weight:600}#search-status[data-state="missing"]{color:#1d5c3a;font-weight:600}#search-results{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}#search-results li{border:1px solid #eadfd5;background:#faf8f5;border-radius:8px;padding:10px 14px}.result-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}.result-title{font-weight:600;color:#211711}.result-meta{font-size:.82rem;color:#706258;display:flex;align-items:center;gap:10px}.result-excerpt{margin:4px 0 0;font-size:.9rem;color:#5c4f46}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#preview-lyrics,#preview-transliteration{white-space:pre-wrap;line-height:1.9}#preview-transliteration-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #eadfd5}#preview-title{line-height:1.6}#preview-collection{font-size:.9rem;color:#706258;margin:-6px 0 12px}#status{white-space:pre-wrap;border-left:3px solid #aa4527;padding:12px}#duplicates{white-space:pre-wrap}small{color:#706258}#preview[hidden],#preview-transliteration-wrap[hidden],#search-results[hidden],#search-actions[hidden],#cancel-edit[hidden]{display:none}@media(max-width:700px){.columns{grid-template-columns:1fr}.search-row{flex-direction:column;align-items:stretch}}
+</style></head><body><main><h1>Keertana · Song entry</h1><p>Owner-only local tool. Search first to avoid duplicates; if a song is missing, preview and add it to your local catalog. Nothing is published automatically. Anyone using this Windows session can access the tool while it runs.</p><p>To use this tool: run <code>npm run song-entry</code> in the project folder, open the address printed in that terminal, and keep the terminal running. After restarting, use the newly printed address. Preview must succeed before Add song becomes available.</p><section class="search-panel" aria-label="Search existing catalog"><h2>1. Search existing songs first</h2><p style="margin:0">Search by title, Roman spelling, slug, or a line from the lyrics. Searching never changes your catalog.</p><form id="search-form" class="search-row"><label class="sr-only" for="search-query">Search existing songs</label><input id="search-query" type="search" maxlength="300" placeholder="e.g. దీవించావే, deevinchave, Amazing Grace, or a line of lyrics…"><button id="search-btn" type="submit">Search</button></form><p id="search-status" role="status" aria-live="polite">Type a song title, Roman spelling, or lyrics line to check if it already exists.</p><div id="search-actions" hidden><button id="use-query" type="button" class="secondary">Not in catalog — use as new song title ↓</button></div><ul id="search-results" hidden></ul></section><div class="columns"><form id="entry"><div class="form-head"><h2 id="form-heading">2. Add a missing song</h2><button id="cancel-edit" type="button" class="secondary small-btn" hidden>Cancel edit</button></div><label for="title">Song title *</label><input id="title" required maxlength="300"><label for="collection">Song kind / Collection (from website)</label><select id="collection"><option value="">Auto-detect from lyrics (default)</option></select><small>Sorts the song into the website’s collection pages while saving.</small><label for="slug">Slug (optional)</label><input id="slug" maxlength="150" placeholder="Leave blank to generate from the title"><small id="slug-help">Review generated Roman spellings. Existing page slugs are never changed.</small><label for="lyrics">Lyrics *</label><textarea id="lyrics" required maxlength="100000" placeholder="Keep blank lines between verses."></textarea><label for="transliteration">English / Transliteration (optional)</label><textarea id="transliteration" maxlength="100000" placeholder="Optional: Romanized transliteration or English translation (keep blank lines between verses)."></textarea><button id="review" type="submit">Preview and check</button><button id="add" type="button" disabled>Add song to local catalog</button></form><section><p id="status" role="status" aria-live="polite">Enter a title and lyrics to begin.</p><p id="duplicates"></p><article id="preview" hidden><h2 id="preview-title"></h2><p id="preview-url"></p><p id="preview-collection"></p><div id="preview-lyrics"></div><div id="preview-transliteration-wrap" hidden><small>English / Transliteration</small><div id="preview-transliteration"></div></div></article></section></div></main><script id="collections-data" type="application/json">__COLLECTIONS__</script><script>
+const token='__TOKEN__';const collections=(()=>{try{return JSON.parse(document.querySelector('#collections-data').textContent)}catch{return []}})();const collectionMap=new Map(collections.map(c=>[c.slug,c]));const collectionSelect=document.querySelector('#collection');for(const c of collections){const opt=document.createElement('option');opt.value=c.slug;opt.textContent=c.title+' — '+c.nativeTitle;collectionSelect.append(opt);}const form=document.querySelector('#entry');const formHeading=document.querySelector('#form-heading');const cancelEditBtn=document.querySelector('#cancel-edit');const slugInput=document.querySelector('#slug');const slugHelp=document.querySelector('#slug-help');const translitInput=document.querySelector('#transliteration');const status=document.querySelector('#status');const add=document.querySelector('#add');const review=document.querySelector('#review');const searchForm=document.querySelector('#search-form');const searchInput=document.querySelector('#search-query');const searchBtn=document.querySelector('#search-btn');const searchStatus=document.querySelector('#search-status');const searchResults=document.querySelector('#search-results');const searchActions=document.querySelector('#search-actions');const useQueryBtn=document.querySelector('#use-query');let approved=null;let editingSlug='';let searchTimer=null;let latestSearchId=0;const startedByTool=location.protocol==='http:'&&/^[a-f0-9]{64}$/.test(token);const startupMessage='This file was opened directly. Keep a copy of your lyrics, then open the http://127.0.0.1:.../ address printed in the terminal after npm run song-entry. Do not open index.html itself.';if(!startedByTool){review.disabled=true;searchBtn.disabled=true;status.textContent=startupMessage;searchStatus.textContent=startupMessage;}
+const values=()=>({editingSlug,title:document.querySelector('#title').value,slug:slugInput.value,collection:collectionSelect.value,lyrics:document.querySelector('#lyrics').value,transliteration:translitInput.value});
 function language(text){return /[\u0c00-\u0c7f]/.test(text)?'te':/[\u0900-\u097f]/.test(text)?'hi':'en'}
 async function request(url,data){let response;try{response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Entry-Token':token},body:JSON.stringify(data)})}catch{throw new Error('Cannot reach the local song-entry server. Keep a copy of your text, run npm run song-entry in the project folder, and open the new address printed in that terminal. Keep the terminal running while using the tool.')}const result=await response.json();if(!response.ok)throw new Error(result.error||'Request failed');return result}
-form.addEventListener('input',()=>{approved=null;add.disabled=true;document.querySelector('#preview').hidden=true;status.textContent=startedByTool?'Changes made. Preview again before adding.':startupMessage;document.querySelector('#duplicates').textContent=''});
-form.addEventListener('submit',async event=>{event.preventDefault();if(!startedByTool)return;add.disabled=true;approved=null;review.disabled=true;status.textContent='Checking the catalog…';try{const requested=values();const result=await request('/preview',requested);if(JSON.stringify(requested)!==JSON.stringify(values())){status.textContent='Changes made while checking. Preview again.';return;}document.querySelector('#preview-title').textContent=result.song.title;document.querySelector('#preview-title').lang=language(result.song.title);document.querySelector('#preview-lyrics').textContent=result.song.lyrics;document.querySelector('#preview-lyrics').lang=language(result.song.lyrics);document.querySelector('#preview-url').textContent='/song/'+result.song.slug+'/';document.querySelector('#preview').hidden=false;document.querySelector('#duplicates').textContent=result.duplicates.map(song=>song.title+' — /song/'+song.slug+'/').join('\n');status.textContent=result.errors.length?result.errors.join('\n'):'No duplicates found. Review the spelling and verse spacing before adding.';if(!result.errors.length){approved={...result.song,fingerprint:result.fingerprint};add.disabled=false}}catch(error){status.textContent=error.message}finally{review.disabled=false}});
-add.addEventListener('click',async()=>{if(!approved)return;add.disabled=true;review.disabled=true;status.textContent='Backing up and adding…';try{const result=await request('/add',approved);approved=null;status.textContent='Added locally: /song/'+result.song.slug+'/\nCatalog: '+result.count+' songs. Backup: '+result.backup+'\nNext: build and check the song, then commit and push when ready. Nothing has been deployed.'}catch(error){approved=null;status.textContent=error.message+' Preview again before retrying.'}finally{review.disabled=false}});
+function resetEntryPreview(){approved=null;add.disabled=true;document.querySelector('#preview').hidden=true;status.textContent=startedByTool?'Changes made. Preview again before adding.':startupMessage;document.querySelector('#duplicates').textContent=''}
+function setEditMode(slug){
+  editingSlug=slug||'';
+  if(editingSlug){
+    formHeading.textContent='2. Edit song (/song/'+editingSlug+'/)';
+    cancelEditBtn.hidden=false;
+    slugInput.readOnly=true;
+    slugHelp.textContent='Slug is locked while editing so existing page links stay valid.';
+    add.textContent='Save changes to local catalog';
+  }else{
+    formHeading.textContent='2. Add a missing song';
+    cancelEditBtn.hidden=true;
+    slugInput.readOnly=false;
+    slugHelp.textContent='Review generated Roman spellings. Existing page slugs are never changed.';
+    add.textContent='Add song to local catalog';
+  }
+}
+async function startEditing(slug){
+  status.textContent='Loading song for editing…';
+  try{
+    const result=await request('/song',{slug});
+    const song=result.song;
+    setEditMode(song.slug);
+    document.querySelector('#title').value=song.title||'';
+    slugInput.value=song.slug||'';
+    collectionSelect.value=(Array.isArray(song.collections)&&song.collections[0])||'';
+    document.querySelector('#lyrics').value=song.lyrics||'';
+    translitInput.value=song.transliteration||'';
+    resetEntryPreview();
+    status.textContent='Editing /song/'+song.slug+'/. Make your changes, then click Preview and check.';
+    document.querySelector('#title').focus();
+  }catch(error){
+    status.textContent=error.message==='Not found'?'Server needs a restart: stop npm run song-entry (Ctrl+C), run npm run song-entry again, and open the new address printed in the terminal.':error.message;
+  }
+}
+function renderResults(items){
+  searchResults.replaceChildren();
+  if(!items.length){searchResults.hidden=true;return;}
+  for(const song of items){
+    const li=document.createElement('li');
+    const head=document.createElement('div');head.className='result-head';
+    const titleEl=document.createElement('span');titleEl.className='result-title';titleEl.textContent=song.title;titleEl.lang=language(song.title);
+    const metaEl=document.createElement('span');metaEl.className='result-meta';
+    const infoEl=document.createElement('span');infoEl.textContent='/song/'+song.slug+'/ · matched by '+song.matchType;
+    const editBtn=document.createElement('button');editBtn.type='button';editBtn.className='secondary small-btn';editBtn.textContent='Edit';
+    editBtn.addEventListener('click',()=>startEditing(song.slug));
+    metaEl.append(infoEl,editBtn);
+    head.append(titleEl,metaEl);
+    li.append(head);
+    if(song.excerpt){const ex=document.createElement('p');ex.className='result-excerpt';ex.textContent=song.excerpt;ex.lang=language(song.excerpt);li.append(ex);}
+    searchResults.append(li);
+  }
+  searchResults.hidden=false;
+}
+async function runSearch(){
+  if(!startedByTool)return;
+  const query=searchInput.value.trim();
+  const searchId=++latestSearchId;
+  if(!query){
+    searchStatus.removeAttribute('data-state');
+    searchStatus.textContent='Type a song title, Roman spelling, or lyrics line to check if it already exists.';
+    searchActions.hidden=true;
+    renderResults([]);
+    return;
+  }
+  searchStatus.removeAttribute('data-state');
+  searchStatus.textContent='Searching catalog…';
+  try{
+    const result=await request('/search',{query,limit:12});
+    if(searchId!==latestSearchId)return;
+    renderResults(result.results);
+    if(result.results.length){
+      searchStatus.dataset.state='found';
+      searchStatus.textContent=`Already in catalog: found ${result.results.length} matching song${result.results.length===1?'':'s'} out of ${result.count} — check below before adding.`;
+      searchActions.hidden=true;
+    }else{
+      searchStatus.dataset.state='missing';
+      searchStatus.textContent=`Not found among ${result.count} catalog songs. You can add it below.`;
+      searchActions.hidden=false;
+    }
+  }catch(error){
+    if(searchId!==latestSearchId)return;
+    searchStatus.removeAttribute('data-state');
+    searchStatus.textContent=error.message;
+    searchActions.hidden=true;
+    renderResults([]);
+  }
+}
+searchForm.addEventListener('submit',event=>{event.preventDefault();clearTimeout(searchTimer);runSearch();});
+searchInput.addEventListener('input',()=>{
+  clearTimeout(searchTimer);
+  const query=searchInput.value.trim();
+  if(!query){runSearch();return;}
+  if(query.length>=2){searchTimer=setTimeout(runSearch,200);}
+});
+useQueryBtn.addEventListener('click',()=>{
+  const query=searchInput.value.trim();
+  if(!query)return;
+  setEditMode('');
+  document.querySelector('#title').value=query;
+  slugInput.value='';
+  document.querySelector('#lyrics').value='';
+  translitInput.value='';
+  resetEntryPreview();
+  document.querySelector('#lyrics').focus();
+});
+cancelEditBtn.addEventListener('click',()=>{
+  setEditMode('');
+  form.reset();
+  resetEntryPreview();
+  status.textContent='Switched back to adding a new song.';
+});
+form.addEventListener('input',resetEntryPreview);
+form.addEventListener('change',resetEntryPreview);
+form.addEventListener('submit',async event=>{event.preventDefault();if(!startedByTool)return;add.disabled=true;approved=null;review.disabled=true;status.textContent='Checking the catalog…';try{const requested=values();const result=await request('/preview',requested);if(JSON.stringify(requested)!==JSON.stringify(values())){status.textContent='Changes made while checking. Preview again.';return;}document.querySelector('#preview-title').textContent=result.song.title;document.querySelector('#preview-title').lang=language(result.song.title);document.querySelector('#preview-lyrics').textContent=result.song.lyrics;document.querySelector('#preview-lyrics').lang=language(result.song.lyrics);document.querySelector('#preview-url').textContent='/song/'+result.song.slug+'/';const trWrap=document.querySelector('#preview-transliteration-wrap');const trEl=document.querySelector('#preview-transliteration');if(result.song.transliteration){trEl.textContent=result.song.transliteration;trWrap.hidden=false;}else{trEl.textContent='';trWrap.hidden=true;}const formatCol=slug=>{const c=collectionMap.get(slug);return c?c.title+' ('+c.nativeTitle+')':slug;};const colEl=document.querySelector('#preview-collection');if(result.song.collections?.length){colEl.textContent='Sorted into: '+result.song.collections.map(formatCol).join(', ');}else if(result.suggestedCollections?.length){colEl.textContent='Auto-detected kind: '+result.suggestedCollections.map(formatCol).join(', ');}else{colEl.textContent=language(result.song.title)==='te'?'Auto-detected kind: Faith & Devotion (విశ్వాస భక్తి పాటలు)':'Collection: not set (optional — pick above if needed)';}document.querySelector('#preview').hidden=false;document.querySelector('#duplicates').textContent=result.duplicates.map(song=>song.title+' — /song/'+song.slug+'/').join('\n');status.textContent=result.errors.length?result.errors.join('\n'):'No duplicates found. Review the spelling and verse spacing before saving.';if(!result.errors.length){approved={...result.song,editingSlug,fingerprint:result.fingerprint};add.disabled=false}}catch(error){status.textContent=error.message}finally{review.disabled=false}});
+add.addEventListener('click',async()=>{if(!approved)return;const isEdit=Boolean(approved.editingSlug);add.disabled=true;review.disabled=true;status.textContent=isEdit?'Backing up and saving changes…':'Backing up and adding…';try{const result=await request(isEdit?'/update':'/add',approved);approved=null;status.textContent=(isEdit?'Updated locally: /song/':'Added locally: /song/')+result.song.slug+'/\nCatalog: '+result.count+' songs. Backup: '+result.backup+'\nNext: build and check the song, then commit and push when ready. Nothing has been deployed.';if(searchInput.value.trim())runSearch();}catch(error){approved=null;status.textContent=error.message+' Preview again before retrying.'}finally{review.disabled=false}});
 </script></body></html>

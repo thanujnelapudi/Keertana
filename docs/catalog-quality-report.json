@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-17T06:00:18.658Z",
-  "totalSongs": 1307,
+  "generatedAt": "2026-12-10T03:05:58.520Z",
+  "totalSongs": 1310,
   "teluguSongs": 1168,
   "nativeLyricRecords": 1195,
   "generatedReadings": 1193,
@@ -17,8 +17,13 @@
       "reason": "Malformed vowel-sign sequence in source text requires review."
     }
   ],
-  "broadDevotionalSongs": 370,
+  "broadDevotionalSongs": 365,
   "collections": [
+    {
+      "slug": "sunday-school",
+      "title": "Sunday School Songs",
+      "count": 11
+    },
     {
       "slug": "christmas",
       "title": "Christmas Songs",
@@ -97,7 +102,7 @@
     {
       "slug": "faith-and-devotion",
       "title": "Faith & Devotion",
-      "count": 370
+      "count": 365
     }
   ],
   "assignments": [
@@ -12748,11 +12753,13 @@
       "slug": "chitti-potti-paapanu-nenu",
       "title": "చిట్టి పొట్టి పాపను",
       "collections": [
-        "faith-and-devotion"
+        "sunday-school"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [],
-      "broadFallback": true
+      "broadFallback": false
     },
     {
       "slug": "chintha-ledika",
@@ -12857,21 +12864,25 @@
       "slug": "chinna-gorrepillanu-nenu",
       "title": "చిన్న గొర్రెపిల్లను నేను",
       "collections": [
-        "faith-and-devotion"
+        "sunday-school"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [],
-      "broadFallback": true
+      "broadFallback": false
     },
     {
       "slug": "chinna-chinna-gorrepillanu",
       "title": "చిన్న చిన్న గొఱ్ఱె పిల్లను",
       "collections": [
-        "faith-and-devotion"
+        "sunday-school"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [],
-      "broadFallback": true
+      "broadFallback": false
     },
     {
       "slug": "chinnaari-baalagaa",
@@ -12905,10 +12916,13 @@
       "slug": "chinni-chinni-chethulatho",
       "title": "చిన్ని చిన్ని చేతులతో",
       "collections": [
+        "sunday-school",
         "christmas",
         "grace-and-salvation"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [
         {
           "slug": "christmas",
@@ -12941,9 +12955,12 @@
       "slug": "chinni-manasutho-ninnu",
       "title": "చిన్ని మనసుతో నిన్ను",
       "collections": [
+        "sunday-school",
         "praise-and-worship"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [
         {
           "slug": "praise-and-worship",
@@ -17853,11 +17870,13 @@
       "slug": "naa-chinni-hrudayamandu",
       "title": "నా చిన్ని హృదయమందు",
       "collections": [
-        "faith-and-devotion"
+        "sunday-school"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [],
-      "broadFallback": true
+      "broadFallback": false
     },
     {
       "slug": "naa-chinni-hrudayamu",
@@ -19911,9 +19930,12 @@
       "slug": "naalaanti-chinnalante",
       "title": "నాలాంటి చిన్నలంటే",
       "collections": [
+        "sunday-school",
         "heaven-and-eternal-life"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [
         {
           "slug": "heaven-and-eternal-life",
@@ -25945,11 +25967,13 @@
       "slug": "pillalaaraa",
       "title": "పిల్లలారా",
       "collections": [
-        "faith-and-devotion"
+        "sunday-school"
       ],
-      "seeded": [],
+      "seeded": [
+        "sunday-school"
+      ],
       "matches": [],
-      "broadFallback": true
+      "broadFallback": false
     },
     {
       "slug": "putte-yesudu-nedu",

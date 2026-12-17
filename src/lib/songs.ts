@@ -5,6 +5,8 @@ export interface Song {
   slug: string;
   title: string;
   lyrics: string;
+  collections?: string[];
+  transliteration?: string;
 }
 
 export const songs: Song[] = songsData as Song[];

@@ -23,7 +23,9 @@ const canonical = `${siteUrl}/song/${song.slug}/`;
 const lyricLines = song.lyrics.split('\n').map((l) => l.trim()).filter(Boolean);
 const cleanSnippet = lyricLines.slice(0, 2).join(' ').slice(0, 140);
 const { title, romanTitle, romanTitleLang } = songSearchTitle(song, langInfo.langLabel);
-const romanReading = getRomanReading(song.lyrics);
+const romanReading = song.transliteration?.trim()
+  ? { text: song.transliteration.trim(), label: `${langInfo.langLabel} transliteration / English`, lang: `${langInfo.langCode}-Latn` }
+  : getRomanReading(song.lyrics);
 const { refrains, recording } = getSongReference(song);
 const description = langInfo.langId === 'telugu'
   ? teluguSongDescription(song, romanTitle, Boolean(romanReading))
@@ -195,7 +197,7 @@ const relatedSongs = relatedSongSlugs(song.slug).map(slug => songs.find(s => s.s
       >{song.lyrics}</div>
 
       {romanReading && <section id="roman-reading-panel" hidden aria-label={romanReading.label}>
-        <p class="reading-note">{romanReading.label} · Generated from the original lyrics. <a href={`/contribute/report/?song=${song.slug}`}>Suggest a correction →</a></p>
+        <p class="reading-note">{romanReading.label} · {song.transliteration?.trim() ? 'Provided in catalog.' : 'Generated from the original lyrics.'} <a href={`/contribute/report/?song=${song.slug}`}>Suggest a correction →</a></p>
         <div id="roman-lyrics-body" lang={romanReading.lang}>{romanReading.text}</div>
       </section>}
       {romanReading && <noscript><style is:inline>#roman-reading-panel[hidden] { display: block !important; margin-top: 2rem; }</style></noscript>}
