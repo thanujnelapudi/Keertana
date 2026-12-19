@@ -13,7 +13,7 @@ export const curatedCollections = [
     description: 'Telugu Christian Christmas songs for celebrating the birth of Jesus, with lyrics for reading, singing, and preparing a worship set.',
     intro: 'A selection from Keertana’s existing library about the birth of Jesus and the joy of Christmas. Start with an individual song, then add the ones you need to your own setlist.',
     guidance: 'For a Christmas gathering, choose songs that suit your congregation and the time available. Open each song to read its verses before arranging your set.',
-    songs: ['christmas-antene', 'christmas-aanandam-vachchenu', 'christmas-aanandam', 'christmas-kaalam', 'christmas-panduga', 'christmas-vachchindayyaa', 'christmas-shubha-dinam', 'kreesthu-puttenu', 'kreesthu-puttenu-hallelooyaa', 'kreesthesu-puttenu'],
+    songs: ['christmas-antene', 'christmas-aanandam-vachchenu', 'christmas-aanandam', 'christmas-kaalam', 'christmas-panduga', 'christmas-vachchindayyaa', 'christmas-shubha-dinam', 'kreesthu-puttenu', 'kreesthu-puttenu-hallelooyaa', 'kreesthesu-puttenu', 'dootha-paata-paadudi'],
   },
   {
     slug: 'praise-and-worship', title: 'Praise & Worship Songs', nativeTitle: 'స్తుతి ఆరాధన పాటలు',

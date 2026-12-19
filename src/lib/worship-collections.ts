@@ -19,7 +19,24 @@ export const collectionDecisions = teluguSongs.map(song => {
   return { slug: song.slug, title: song.title, collections: assigned, seeded, explicit, matches, broadFallback: !seeded.length && !explicit.length && !matches.length };
 });
 const titles = new Map(songs.map(song => [song.slug, song.title]));
-export const worshipCollections = curatedCollections.map(collection => ({ ...collection, songs: [...membership.get(collection.slug)!].sort((a,b) => titles.get(a)!.localeCompare(titles.get(b)!, 'te')) }));
+// Familiar Christmas carols already in the catalog, surfaced first for seasonal discovery.
+// Remaining songs stay alphabetized, and collection membership is unchanged.
+const christmasFeaturedOrder = [
+  'divi-nundi-bhuviki',
+  'divya-thaara',
+  'vinthaina-thaaraka',
+  'christmas-vachchindayyaa',
+  'dootha-paata-paadudi',
+  'thaaraa-velisenu-ee-vela',
+  'andaru-mechchina-andaala-thaara',
+];
+export const worshipCollections = curatedCollections.map(collection => {
+  const ordered = [...membership.get(collection.slug)!].sort((a,b) => titles.get(a)!.localeCompare(titles.get(b)!, 'te'));
+  if (collection.slug !== 'christmas') return { ...collection, songs: ordered };
+  const priority = new Map(christmasFeaturedOrder.map((slug,index) => [slug,index]));
+  ordered.sort((a,b) => (priority.get(a) ?? Number.MAX_SAFE_INTEGER) - (priority.get(b) ?? Number.MAX_SAFE_INTEGER));
+  return { ...collection, songs: ordered };
+});
 export const featuredWorshipCollections = worshipCollections.filter(collection => collection.slug !== 'sunday-school').slice(0, 6);
 export const COLLECTION_PAGE_SIZE = 36;
 export function collectionPageUrl(slug: string, page = 1) { return page === 1 ? `/collections/${slug}/` : `/collections/${slug}/page/${page}/`; }
