@@ -58,6 +58,8 @@ const jsonLd = [
 
 const romanizedLyrics = getRomanizedLyrics(song.lyrics);
 const songCollections = collectionsForSong(song.slug);
+const specificSongCollections = songCollections.filter(collection => collection.slug !== 'faith-and-devotion');
+const discoveryCollections = (specificSongCollections.length ? specificSongCollections : songCollections).slice(0, 3);
 const relatedSongs = relatedSongSlugs(song.slug).map(slug => songs.find(s => s.slug === slug)).filter(Boolean);
 ---
 
@@ -226,11 +228,18 @@ const relatedSongs = relatedSongSlugs(song.slug).map(slug => songs.find(s => s.s
       </p>}
     </section>}
 
-    {songCollections.length > 0 && <section class="reader-discovery" aria-label="Worship collections">
-      <h2>Find your next song</h2>
-      <p>Explore this song with others for the same worship occasion.</p>
-      <div class="reader-collection-links">{songCollections.map(c => <a href={`/collections/${c.slug}/`}>{c.title} →</a>)}</div>
-      {relatedSongs.length > 0 && <ul>{relatedSongs.map(s => <li><a href={`/song/${s!.slug}/`}><span lang={detectSongLanguage(s!).langCode}>{s!.title}</span>{getRomanReading(s!.title) && <span class="related-roman-title" lang="und-Latn">{getRomanReading(s!.title)!.text}</span>}</a></li>)}</ul>}
+    {discoveryCollections.length > 0 && <section class="reader-discovery song-discovery" aria-labelledby="song-discovery-heading">
+      <h2 id="song-discovery-heading">Explore related collections</h2>
+      <p>Browse songs grouped by themes and worship occasions.</p>
+      <div class="reader-collection-links">{discoveryCollections.map(c => <a class="reader-collection-card" href={`/collections/${c.slug}/`}>
+        <span class="reader-collection-title">{c.title}<span aria-hidden="true"> →</span></span>
+        <span class="reader-collection-context">{c.occasion}</span>
+        <span class="reader-collection-summary">{c.summary}</span>
+      </a>)}</div>
+      {relatedSongs.length > 0 && <div class="related-song-list">
+        <h3>More songs to explore</h3>
+        <ul>{relatedSongs.map(s => <li><a href={`/song/${s!.slug}/`}><span lang={detectSongLanguage(s!).langCode}>{s!.title}</span>{getRomanReading(s!.title) && <span class="related-roman-title" lang="und-Latn">{getRomanReading(s!.title)!.text}</span>}</a></li>)}</ul>
+      </div>}
     </section>}
 
     <!-- Bottom Navigation -->
@@ -292,7 +301,13 @@ const relatedSongs = relatedSongSlugs(song.slug).map(slug => songs.find(s => s.s
   .reader-discovery ul { list-style: none; padding: 0; }
   .reader-discovery li a { display: block; padding-block: 0.75rem; border-bottom: 1px solid var(--border-subtle); line-height: 1.7; }
   .related-roman-title { display: block; font-size: .8125rem; color: var(--text-muted); }
-  .reader-collection-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1rem; color: var(--accent); font-size: 0.875rem; }
+  .reader-collection-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; margin-block: 1rem; }
+  .reader-collection-card { display: grid; align-content: start; gap: 0.25rem; min-height: 6rem; padding: 0.875rem 1rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+  .reader-collection-card:hover, .reader-collection-card:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+  .reader-collection-title { color: var(--accent); font-size: 0.9375rem; font-weight: 600; }
+  .reader-collection-context, .reader-collection-summary { color: var(--text-muted); font-size: 0.8125rem; line-height: 1.5; }
+  .related-song-list { margin-top: 1.25rem; }
+  .related-song-list h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; }
   .reader-title-alias { margin: -0.5rem 0 1.25rem; color: var(--text-muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
   .reader-status { min-height: 1.5em; margin: 0.375rem 0 0; color: var(--text-muted); font-size: 0.8125rem; }
   .saved-songs-access { display: inline-block; padding: 0.5rem 0; font-size: 0.8125rem; color: var(--accent); }
